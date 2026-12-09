@@ -51,45 +51,7 @@ fi
 # Claude configuration
 if [ -d "$DOTFILES_DIR/claude" ]; then
     step "Setting up Claude Code configuration"
-    mkdir -p ~/.claude
-
-    # Symlink configuration files
-    ln -sf "$DOTFILES_DIR/claude/CLAUDE.md" ~/.claude/CLAUDE.md
-    ln -sf "$DOTFILES_DIR/claude/laravel-php-guidelines.md" ~/.claude/laravel-php-guidelines.md
-    ln -sf "$DOTFILES_DIR/claude/settings.json" ~/.claude/settings.json
-    ln -sf "$DOTFILES_DIR/claude/statusline.sh" ~/.claude/statusline.sh
-
-    # Symlink entire agents directory
-    rm -rf ~/.claude/agents
-    ln -sf "$DOTFILES_DIR/claude/agents" ~/.claude/agents
-
-    # Worktree sites: T3 provisions each new worktree through its setup script,
-    # registered below as a default for every project, and a launchd sweeper
-    # reaps them for every T3 agent runtime. The hooks in settings.json call the
-    # script by its dotfiles path.
-    /usr/bin/python3 - "$HOME/.t3/userdata/settings.json" <<'PY'
-import json, os, sys
-path = sys.argv[1]
-settings = json.load(open(path)) if os.path.exists(path) else {}
-scripts = [s for s in settings.get("defaultProjectScripts", []) if s.get("id") != "setup-worktree"]
-scripts.append({
-    "id": "setup-worktree",
-    "name": "Setup worktree",
-    "command": '"$HOME/.dotfiles/t3/worktree-site.sh" --setup',
-    "icon": "configure",
-    "runOnWorktreeCreate": True,
-    "async": True,
-})
-settings["defaultProjectScripts"] = scripts
-os.makedirs(os.path.dirname(path), exist_ok=True)
-json.dump(settings, open(path, "w"), indent=2)
-PY
-    mkdir -p ~/Library/LaunchAgents
-    ln -sf "$DOTFILES_DIR/t3/dev.junges.worktree-sites.plist" ~/Library/LaunchAgents/dev.junges.worktree-sites.plist
-    launchctl bootout "gui/$(id -u)/dev.junges.worktree-sites" 2>/dev/null || true
-    launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/dev.junges.worktree-sites.plist 2>/dev/null || true
-    ln -sf "$DOTFILES_DIR/t3/worktree-site.sh" "$DOTFILES_DIR/bin/worktree-site"
-
+    "$DOTFILES_DIR/claude/link.sh"
     success "Claude Code configured"
 else
     warn "Dotfiles directory not found, skipping configuration"

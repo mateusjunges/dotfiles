@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#
+# agents: install only the coding agent layer of these dotfiles, for machines that
+# are not a full personal workstation (a Linux dev box driven from T3 Code, say),
+# where Homebrew, macOS defaults and the zsh setup do not apply. Works on macOS and
+# Linux, and is safe to run again after pulling.
+#
+#   - Claude Code, when it is not installed yet
+#   - ~/.claude: CLAUDE.md, the Laravel guidelines, settings.json, the status line
+#     and the agents
+#   - the skills, for Claude Code (~/.claude/skills) and Codex (~/.agents/skills)
+#   - worktree sites for T3 Code: the setup script every project runs on a new
+#     worktree, and the sweep that reaps them (Herd on macOS, lerd on Linux)
+
+set -e
+
+cd "$(dirname "$0")/.."
+
+./claude/install.sh
+./skills/install.sh
