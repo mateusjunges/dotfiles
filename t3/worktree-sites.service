@@ -1,0 +1,7 @@
+# Linux counterpart of dev.junges.worktree-sites.plist: run by worktree-sites.timer.
+[Unit]
+Description=Reap settled T3 worktrees and their sites and databases
+
+[Service]
+Type=oneshot
+ExecStart=%h/.dotfiles/t3/worktree-site.sh --sweep-all
