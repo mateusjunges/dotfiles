@@ -19,7 +19,3 @@ cask 'raycast'
 cask 'whatsapp'
 cask 'ngrok'
 cask 'postman'
-
-# Mobile development
-cask 'android-studio'
-cask 'temurin@17'

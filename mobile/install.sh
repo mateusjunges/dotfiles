@@ -3,7 +3,7 @@
 # Mobile development
 #
 # Installs the iOS toolchain pieces that Homebrew cannot provide.
-# Android Studio, the JDK and CocoaPods come from the Brewfile.
+# CocoaPods comes from the Brewfile.
 
 if test "$(uname)" != "Darwin"
 then
