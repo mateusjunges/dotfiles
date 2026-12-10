@@ -144,5 +144,5 @@ ray.php # Ignore Spatie ray configuration file
 .project-helpers
 **/.claude/settings.local.json
 
-# Per-project Laravel Cloud token (see bin/cloud)
+# Per-project Laravel Cloud token (read by the cloud wrapper in the fleet repository)
 .env.cloud
