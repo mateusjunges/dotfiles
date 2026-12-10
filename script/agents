@@ -9,8 +9,6 @@
 #   - ~/.claude: CLAUDE.md, the Laravel guidelines, settings.json, the status line
 #     and the agents
 #   - the skills, for Claude Code (~/.claude/skills) and Codex (~/.agents/skills)
-#   - worktree sites for T3 Code: the setup script every project runs on a new
-#     worktree, and the sweep that reaps them (Herd on macOS, lerd on Linux)
 
 set -e
 

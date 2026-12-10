@@ -60,7 +60,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.dotfiles/t3/worktree-site.sh\" --context",
+            "command": "[ -x \"$HOME/.local/bin/worktree-site\" ] && \"$HOME/.local/bin/worktree-site\" --context || true",
             "timeout": 5
           }
         ]
@@ -71,7 +71,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.dotfiles/t3/worktree-site.sh\" --context",
+            "command": "[ -x \"$HOME/.local/bin/worktree-site\" ] && \"$HOME/.local/bin/worktree-site\" --context || true",
             "timeout": 5
           }
         ]
@@ -82,7 +82,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.dotfiles/t3/worktree-site.sh\" --hook-remove",
+            "command": "[ -x \"$HOME/.local/bin/worktree-site\" ] && \"$HOME/.local/bin/worktree-site\" --hook-remove || true",
             "timeout": 15,
             "async": true
           }
@@ -94,7 +94,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.dotfiles/t3/worktree-site.sh\" --hook-end",
+            "command": "[ -x \"$HOME/.local/bin/worktree-site\" ] && \"$HOME/.local/bin/worktree-site\" --hook-end || true",
             "timeout": 15,
             "async": true
           }
